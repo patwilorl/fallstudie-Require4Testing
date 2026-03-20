@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Require4Testing</title>
+	<h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+	<h1>Anforderung erstellen</h1>
+	<h:form>
+		<p:panel header="Neue Anforderung">
+			<p:panelGrid columns="2" cellpadding="5">
+				<p:outputLabel value="Titel:" for="titel" />
+				<p:inputText id="titel" required="true"
+					value="#{anforderungBean.title}" />
+				<p:outputLabel value="Beschreibung:" for="beschreibung" />
+				<p:inputTextarea id="beschreibung" required="true"
+					value="#{anforderungBean.beschreibung}" />
+				<p:commandButton value="Speichern" icon="pi pi-save"
+					action="#{anforderungBean.save}" update="@form" />
+			</p:panelGrid>
+			<p:messages id="nachrichtPflichtfeld">
+				<p:autoUpdate />
+			</p:messages>
+		</p:panel>
+		<p:dataTable id="anforderungenTable"
+			value="#{anforderungBean.allAnforderungen}" var="a">
+			<p:column headerText="ID-Anforderungen">#{a.id}</p:column>
+			<p:column headerText="Anforderung">#{a.title}</p:column>
+			<p:column headerText="Beschreibung">#{a.beschreibung}</p:column>
+		</p:dataTable>
+		<p:button value="Zurück zum Login" outcome="login.xhtml"
+			icon="pi pi-arrow-left" style="margin-top:20px" />
+	</h:form>
+</h:body>
+</html>

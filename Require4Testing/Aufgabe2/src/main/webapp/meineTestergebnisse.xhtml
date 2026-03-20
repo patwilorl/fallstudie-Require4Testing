@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Require4Testing</title>
+	<h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+	<h1>Testergebnisse bearbeiten</h1>
+	<h:form id="form">
+		<p:growl id="msgs" showDetail="true" />
+		<p:panel header="Meine Testergebnisse">
+			<p:dataTable id="testergebnisseTable"
+				value="#{testergebnisBean.meineTestergebnisse}" var="te"
+				editable="true" editMode="row">
+
+
+				<p:column headerText="Testlauf">
+					<h:outputText value="#{te.testlauf.name}" />
+				</p:column>
+
+				<p:column headerText="Testfall">
+					<h:outputText value="#{te.testfall.titel}" />
+				</p:column>
+
+				<p:column headerText="Status">
+					<p:cellEditor>
+						<f:facet name="output">
+							<h:outputText value="#{te.status.label}" />
+						</f:facet>
+
+						<f:facet name="input">
+							<p:selectOneMenu value="#{te.status}">
+								<f:selectItems value="#{testergebnisBean.allStatus}" var="s"
+									itemLabel="#{s.label}" itemValue="#{s}" />
+							</p:selectOneMenu>
+						</f:facet>
+					</p:cellEditor>
+				</p:column>
+
+				<p:column headerText="Kommentar">
+					<p:cellEditor>
+						<f:facet name="output">
+							<h:outputText value="#{te.kommentar}" />
+						</f:facet>
+						<f:facet name="input">
+							<p:inputTextarea value="#{te.kommentar}" autoResize="true"
+								rows="2" cols="30" />
+						</f:facet>
+					</p:cellEditor>
+				</p:column>
+
+				<p:column headerText="Aktionen">
+					<p:rowEditor />
+				</p:column>
+				<p:ajax event="rowEdit" listener="#{testergebnisBean.onRowEdit}"
+					update=":form:msgs" />
+
+			</p:dataTable>
+		</p:panel>
+		<br />
+
+
+		<p:button value="Zurück" outcome="dashboard.xhtml"
+			icon="pi pi-arrow-left" />
+	</h:form>
+</h:body>
+</html>
+

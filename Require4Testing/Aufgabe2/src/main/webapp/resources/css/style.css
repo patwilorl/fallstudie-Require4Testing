@@ -1,0 +1,20 @@
+@charset "UTF-8";
+
+h1 {
+   color: red;
+   font-size: 3rem;
+}
+/*Dashboard*/
+.custom-panel.ui-panel .ui-panel-titlebar{
+	 background-color: #90ee90 !important;
+	 color: black !important;
+   font-size: 1.5rem !important;
+}
+/*Tabellenkopf Eingabe*/
+.ui-datatable thead th.ui-state-default{
+	background-color: orange !important;
+}
+/*Tabellenkopf Ausgabe*/
+.ui-panel .ui-panel-titlebar{
+	background-color: orange !important;
+}

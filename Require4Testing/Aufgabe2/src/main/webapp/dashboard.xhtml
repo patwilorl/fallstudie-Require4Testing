@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Require4Testing</title>
+	<h:outputStylesheet library="css" name="style.css"/> 
+</h:head>
+<h:body>
+	<h1>Dashboard</h1>
+	<h:form>
+		<p:panel
+			header="Hallo, #{authentifizierungBean.username} (Rolle: #{authentifizierungBean.rolle})" styleClass="custom-panel">
+			<p:panelGrid columns="1" cellpadding="10">
+				<p:commandButton value="Anforderungen erstellen"
+					action="anforderungErstellen.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'REQUIREMENTS_ENGINEER'}" />
+					
+					
+				<p:commandButton value="Testfall erstellen / Überblick über erstellte Testfälle "
+					action="testfallErstellen.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTFALLERSTELLER'}" />
+
+
+				<p:commandButton value="Testlauf erstellen"
+					action="testlaeufe.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTMANAGER'}" />
+				<p:commandButton value="Testfälle zuweisen"
+					action="zuweisung.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTMANAGER'}" />
+				<p:commandButton value="Alle Testfälle anzeigen"
+					action="alleZuweisungen.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTMANAGER'}" />	
+					
+
+				<p:commandButton value="Zugewiesene Testfälle und Status anzeigen"
+					action="meineTestfaelle.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTER'}" />
+				<p:commandButton value="Testergebnisse bearbeiten"
+					action="meineTestergebnisse.xhtml?faces-redirect=true"
+					rendered="#{authentifizierungBean.rolle == 'TESTER'}" />	
+			</p:panelGrid>
+		</p:panel>
+		<br/>
+		<p:button value="Zurück zum Login" outcome="login.xhtml"  icon="pi pi-arrow-left" styleClass="my-zurück-zum-login-button"/>
+	</h:form>
+</h:body>
+</html>

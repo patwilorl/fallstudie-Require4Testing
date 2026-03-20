@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<title>Require4Testing</title>
+	<h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+	<h1>Testläufe</h1>
+	<h:form>
+		<p:panel header="Neuen Testlauf anlegen">
+			<p:panelGrid columns="2" cellpadding="5">
+
+				<p:outputLabel value="Name" for="name" />
+				<p:inputText id="name" value="#{testlaufBean.name}" required="true"
+					label="Name" />
+
+				<p:outputLabel value="Beschreibung" for="beschreibung" />
+				<p:inputTextarea id="beschreibung"
+					value="#{testlaufBean.beschreibung}" required="true"
+					label="Beschreibung" />
+
+
+				<p:outputLabel value="Version" for="version" />
+				<p:inputText id="version" value="#{testlaufBean.version}"
+					required="true" label="Version/Release" />
+
+
+				<p:outputLabel value="Startdatum" for="startdatum" />
+				<p:datePicker id="startdatum" value="#{testlaufBean.start}"
+					pattern="dd-MM-yyyy" showIcon="true" required="true" />
+
+
+				<p:outputLabel value="Enddatum" for="enddatum" />
+				<p:datePicker id="enddatum" value="#{testlaufBean.ende}"
+					pattern="dd-MM-yyyy" showIcon="true" required="true" />
+
+				<p:commandButton value="Anlegen" icon="pi pi-save"
+					action="#{testlaufBean.save}" update="testlaufTable @form" />
+
+			</p:panelGrid>
+			<p:messages id="nachrichtPflichtfeld">
+				<p:autoUpdate />
+			</p:messages>
+		</p:panel>
+
+
+		<p:dataTable id="testlaufTable" value="#{testlaufBean.tableList}"
+			var="run" paginator="true" rows="5" >
+			
+			<p:column headerText="ID">#{run.id}</p:column>
+			<p:column headerText="Name">#{run.name}</p:column>
+			<p:column headerText="Beschreibung">#{run.beschreibung}</p:column>
+			<p:column headerText="Version">#{run.version}</p:column>
+
+
+			<p:column headerText="Startdatum" sortBy="#{run.start}">
+				<h:outputText value="#{run.start}">
+					<f:convertDateTime pattern="dd.MM.yyyy" timeZone="Europe/Berlin"/>
+				</h:outputText>
+			</p:column>
+
+			<p:column headerText="Enddatum" sortBy="#{run.start}">
+				<h:outputText value="#{run.ende}">
+					<f:convertDateTime pattern="dd.MM.yyyy" timeZone="Europe/Berlin" />
+				</h:outputText>
+			</p:column>
+
+		</p:dataTable>
+		<br />
+		<p:button value="Zurück zum Dashboard" outcome="dashboard.xhtml"
+			icon="pi pi-arrow-left" styleClass="my-login-button" />
+		<br />
+		<br />
+		<p:button value="Zurück zum Login" outcome="login.xhtml"
+			icon="pi pi-arrow-left" styleClass="custom-button" />
+	</h:form>
+</h:body>
+</html>
